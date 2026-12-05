@@ -1,0 +1,27 @@
+window.go = function(n) {
+  document.querySelectorAll('.page').forEach(function(page) {
+    page.classList.remove('active');
+  });
+
+  const nextPage = document.getElementById('p' + n);
+
+  if (nextPage) {
+    nextPage.classList.add('active');
+    window.scrollTo(0, 0);
+  } else {
+    alert('পেজ পাওয়া যায়নি: ' + n);
+  }
+};
+
+window.love = function() {
+  document.getElementById('reply').classList.remove('hidden');
+};
+
+window.finger = function() {
+  document.getElementById('fingerText').textContent =
+    'ফিঙ্গারপ্রিন্ট মিলেছে! কাবিননামা প্রস্তুত! 😂';
+
+  setTimeout(function() {
+    window.go(6);
+  }, 900);
+};
